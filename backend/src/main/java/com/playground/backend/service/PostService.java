@@ -83,6 +83,7 @@ public class PostService {
                 .description(frontmatter.getOrDefault("description", ""))
                 .content(content)
                 .filename(filename)
+                .category(frontmatter.getOrDefault("category", "기타"))
                 .build();
     }
 
@@ -222,6 +223,7 @@ public class PostService {
                 .description(req.getDescription() == null ? "" : req.getDescription())
                 .content(req.getContent() == null ? "" : req.getContent().strip())
                 .filename(filename)
+                .category(resolveCategory(req.getCategory()))
                 .build();
     }
 
