@@ -62,7 +62,9 @@ public class VisitorService {
 
     public void recordVisit(String username) {
         String today = LocalDate.now().toString();
-        String key = (username != null && !username.isBlank()) ? username : "anonymous";
+        // permitAll 경로에서는 비로그인 요청도 principal 이 null 이 아니라 "anonymousUser" 로 들어온다
+        boolean isMember = username != null && !username.isBlank() && !"anonymousUser".equals(username);
+        String key = isMember ? username : "anonymous";
         dailyCounts.computeIfAbsent(today, k -> new ConcurrentHashMap<>())
                 .merge(key, 1L, Long::sum);
     }
@@ -107,7 +109,8 @@ public class VisitorService {
                         "https://api.github.com/repos/%s/%s/issues/%d",
                         owner, contentRepo, analyticsIssueNumber.get()
                 );
-                gitHubApiClient.patch(url, Map.of("body", body));
+                // 기본 RestTemplate 은 PATCH 를 못 보내므로 방명록 삭제와 같은 방식(POST + X-HTTP-Method-Override)으로 보낸다
+                gitHubApiClient.patchWithPost(url, Map.of("body", body));
             } else {
                 String url = String.format(
                         "https://api.github.com/repos/%s/%s/issues",

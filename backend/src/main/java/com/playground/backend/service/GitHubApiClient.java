@@ -106,6 +106,8 @@ public class GitHubApiClient {
         return response.getBody();
     }
 
+    // PATCH 요청 — 기본 RestTemplate(HttpURLConnection)은 PATCH 를 못 보낸다 ("Invalid HTTP method: PATCH").
+    // 그래서 POST 로 보내고 X-HTTP-Method-Override 헤더로 PATCH 라고 알려준다. GitHub 이슈 수정은 전부 이걸 쓴다.
     public void patchWithPost(String url, Object body) {
         HttpHeaders headers = createHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
@@ -114,17 +116,6 @@ public class GitHubApiClient {
         restTemplate.exchange(
                 url,
                 HttpMethod.POST,
-                new HttpEntity<>(body, headers),
-                new ParameterizedTypeReference<Map<String, Object>>() {}
-        );
-    }
-
-    public void patch(String url, Object body) {
-        HttpHeaders headers = createHeaders();
-        headers.setContentType(MediaType.APPLICATION_JSON);
-        restTemplate.exchange(
-                url,
-                HttpMethod.PATCH,
                 new HttpEntity<>(body, headers),
                 new ParameterizedTypeReference<Map<String, Object>>() {}
         );
