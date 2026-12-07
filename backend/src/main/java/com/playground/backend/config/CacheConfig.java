@@ -1,19 +1,13 @@
 package com.playground.backend.config;
 
-import org.springframework.cache.CacheManager;
 import org.springframework.cache.annotation.EnableCaching;
-import org.springframework.cache.concurrent.ConcurrentMapCacheManager;
-import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
 @EnableCaching  // 프로젝트 전체 캐시 기능 활성화 스위치
 public class CacheConfig {
-
-    @Bean
-    public CacheManager cacheManager() {
-        // ConcurrentMapCacheManager : 추가 의존성 없이 Spring에 내장된 기본 캐시
-        // Caffeine보다 단순하지만 이 프로젝트 규모에서는 성능 차이 없음
-        return new ConcurrentMapCacheManager("posts", "postDetail");
-    }
+    // CacheManager 를 여기서 직접 만들지 않는다.
+    // 직접 만들면 application.yml 의 spring.cache 설정(caffeine, 5분 만료)이 통째로 무시되고
+    // 만료 없는 ConcurrentMapCacheManager 로 돌아간다.
+    // → Spring Boot 가 yml 설정대로 CaffeineCacheManager 를 만들게 둔다.
 }

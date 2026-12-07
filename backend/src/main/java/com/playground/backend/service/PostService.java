@@ -88,7 +88,7 @@ public class PostService {
     }
 
     // [신규] 캐시 수동 초기화 메서드
-    // 새 글을 올린 직후 10분 자동 만료를 기다리지 않고 즉시 반영하고 싶을 때 호출
+    // 새 글을 올린 직후 5분 자동 만료(application.yml)를 기다리지 않고 즉시 반영하고 싶을 때 호출
     // @CacheEvict : "posts"와 "postDetail" 캐시에 저장된 모든 항목을 삭제
     // allEntries = true : 특정 key만 지우는 게 아니라 해당 캐시 전체를 비움
     @CacheEvict(value = {"posts", "postDetail"}, allEntries = true)
