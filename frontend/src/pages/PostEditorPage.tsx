@@ -96,6 +96,9 @@ function PostEditorPage({ auth }: PostEditorPageProps) {
         );
     }
 
+    // 기존 글의 카테고리가 선택지에 없으면(예: Act.) 선택지에 붙여서 그대로 보이게 한다
+    const categoryOptions = CATEGORIES.includes(category) ? CATEGORIES : [...CATEGORIES, category];
+
     const inputClass =
         'w-full px-4 py-2.5 text-sm bg-transparent border border-gray-200 dark:border-gray-700 rounded-lg text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:border-gray-400 dark:focus:border-gray-500 transition-colors';
 
@@ -136,7 +139,7 @@ function PostEditorPage({ auth }: PostEditorPageProps) {
                         onChange={(e) => setCategory(e.target.value)}
                         className={inputClass}
                     >
-                        {CATEGORIES.map((c) => (
+                        {categoryOptions.map((c) => (
                             <option key={c} value={c}>{c}</option>
                         ))}
                     </select>
